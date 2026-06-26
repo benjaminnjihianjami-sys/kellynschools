@@ -894,6 +894,534 @@
       }
     }
 
+    /* ---- Page banner (inner pages) ---- */
+    .page-banner {
+      position: relative;
+      padding: 96px 0 72px;
+      overflow: hidden;
+      background: var(--ink) center / cover no-repeat;
+      color: #fff;
+    }
+
+    .page-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7, 24, 40, 0.86), rgba(7, 24, 40, 0.54) 55%, rgba(7, 24, 40, 0.24)),
+        linear-gradient(0deg, rgba(7, 24, 40, 0.42), rgba(7, 24, 40, 0.02) 50%);
+    }
+
+    .page-banner .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-banner h1 {
+      max-width: 760px;
+      font-size: clamp(2.1rem, 5.2vw, 3.8rem);
+      margin: 10px 0;
+    }
+
+    .page-banner-lead {
+      max-width: 600px;
+      margin: 14px 0 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: clamp(0.98rem, 2vw, 1.14rem);
+      line-height: 1.65;
+    }
+
+    /* ---- Active nav link ---- */
+    .nav-links a[aria-current="page"] {
+      color: var(--green);
+      background: #edf6ef;
+    }
+
+    /* ---- Section read-more link ---- */
+    .section-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 24px;
+      color: var(--green);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+    }
+
+    .section-link::after {
+      content: "→";
+      transition: transform 200ms ease;
+    }
+
+    .section-link:hover::after {
+      transform: translateX(4px);
+    }
+
+    .section-link.light {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* ---- Stacked section-copy paragraphs ---- */
+    .section-copy + .section-copy {
+      margin-top: 14px;
+    }
+
+    /* ---- Values grid ---- */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .value-card {
+      padding: 26px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(16, 33, 51, 0.07);
+    }
+
+    .value-number {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #e2f2e8;
+      color: var(--green);
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .value-card h3 {
+      font-size: 1.17rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .value-card p {
+      color: var(--ink-soft);
+      font-size: 0.93rem;
+      margin: 0;
+    }
+
+    /* ---- Approach grid ---- */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .approach-item {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(16, 33, 51, 0.06);
+    }
+
+    .approach-item strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .approach-item span {
+      color: var(--ink-soft);
+      font-size: 0.93rem;
+    }
+
+    /* ---- Placeholder box ---- */
+    .placeholder-box {
+      padding: 48px 32px;
+      border: 2px dashed var(--line);
+      border-radius: var(--radius);
+      text-align: center;
+      color: var(--ink-soft);
+      background: var(--wash);
+    }
+
+    /* ---- Programme detail layout ---- */
+    .programme-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+      align-items: center;
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .programme-detail:last-child {
+      border-bottom: 0;
+    }
+
+    .programme-detail.reverse .programme-detail-image {
+      order: 2;
+    }
+
+    .programme-detail-image {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .programme-detail-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 350ms ease;
+    }
+
+    .programme-detail-image:hover img {
+      transform: scale(1.04);
+    }
+
+    .programme-badge {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #e2f2e8;
+      color: var(--green-deep);
+      font-size: 0.77rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .programme-detail h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      margin-bottom: 14px;
+    }
+
+    .programme-subjects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .subject-tag {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--wash);
+      color: var(--ink-soft);
+      font-size: 0.83rem;
+      font-weight: 700;
+      border: 1px solid var(--line);
+    }
+
+    /* ---- CBC callout ---- */
+    .cbc-callout {
+      margin-top: 52px;
+      padding: 38px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(120deg, #e8f5ee, #dff1f6);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .cbc-badge {
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      text-align: center;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    .cbc-callout h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .cbc-callout p {
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* ---- Activity cards (student life) ---- */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .activity-card {
+      padding: 28px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(16, 33, 51, 0.07);
+    }
+
+    .activity-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #e2f2e8;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .activity-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .activity-card p {
+      color: var(--ink-soft);
+      font-size: 0.93rem;
+      margin: 0;
+    }
+
+    /* ---- Photo gallery ---- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--sky);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 350ms ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* ---- Admissions steps ---- */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .step-card {
+      padding: 28px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(16, 33, 51, 0.07);
+    }
+
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .step-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .step-card p {
+      color: var(--ink-soft);
+      font-size: 0.93rem;
+      margin: 0;
+    }
+
+    /* ---- Entry requirements ---- */
+    .requirements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 34px;
+    }
+
+    .requirement-card {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(16, 33, 51, 0.07);
+    }
+
+    .requirement-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .requirement-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .requirement-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--ink-soft);
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .requirement-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ---- Fees card ---- */
+    .fees-card {
+      margin-top: 52px;
+      padding: 38px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--wash);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .fees-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .fees-card p {
+      color: var(--ink-soft);
+      margin: 0;
+      max-width: 520px;
+    }
+
+    /* ---- FAQ accordion ---- */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 34px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .faq-question::after {
+      content: "+";
+      font-size: 1.5rem;
+      color: var(--green);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .faq-item.open .faq-question::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      padding: 0 22px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 380ms ease, padding 380ms ease;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 360px;
+      padding-bottom: 20px;
+    }
+
+    /* ---- Responsive additions ---- */
+    @media (max-width: 980px) {
+      .values-grid,
+      .approach-grid,
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .activities-grid,
+      .requirements-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .programme-detail {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 48px 0;
+      }
+
+      .programme-detail.reverse .programme-detail-image {
+        order: 0;
+      }
+
+      .cbc-callout,
+      .fees-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 680px) {
       .container {
         width: min(100% - 28px, var(--max));
@@ -932,6 +1460,23 @@
       .life-grid,
       .reels-grid,
       form {
+        grid-template-columns: 1fr;
+      }
+
+      .values-grid,
+      .approach-grid,
+      .steps-grid,
+      .activities-grid,
+      .requirements-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-banner {
+        padding: 64px 0 48px;
+      }
+
+      .fees-card {
         grid-template-columns: 1fr;
       }
 
